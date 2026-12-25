@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pemilihan Raya MSC 2027–2030</title>
+  <style>
+    :root {
+      --maroon: #5e0b12;
+      --maroon-dark: #3f060b;
+      --gold: #d4af37;
+      --bg: #f7f4f1;
+      --card: #ffffff;
+      --text: #1f1f1f;
+      --muted: #666666;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+      color: #fff;
+      text-align: center;
+      padding: 36px 20px;
+      border-bottom: 4px solid var(--gold);
+    }
+    header small {
+      letter-spacing: 2px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    header h1 {
+      margin: 8px 0 6px;
+      font-size: 1.8rem;
+    }
+    header .brand {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+    .container {
+      max-width: 720px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+    .notice {
+      background: #fff;
+      border-left: 4px solid var(--gold);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .card.selected {
+      border-color: var(--maroon);
+      box-shadow: 0 8px 24px rgba(94, 11, 18, 0.16);
+    }
+    .badge {
+      display: inline-block;
+      background: #f5e9d6;
+      color: var(--maroon);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+    button.pick {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: var(--maroon);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button.pick:hover { background: var(--maroon-dark); }
+    .submit-box {
+      margin-top: 24px;
+      text-align: center;
+    }
+    button.submit-btn {
+      width: 100%;
+      max-width: 420px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 12px;
+      background: var(--maroon);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.submit-btn:disabled {
+      background: #cfc6c4;
+      cursor: not-allowed;
+    }
+    #status {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <small>PEMILIHAN RAYA</small>
+    <h1>Calon Ketua dan Wakil Ketua</h1>
+    <div class="brand">MSC</div>
+    <div>PERIODE 2027 – 2030</div>
+  </header>
+
+  <main class="container">
+    <div class="notice">
+      Pilih satu pasangan calon, lalu tekan <strong>Kirim Suara Saya</strong>. Setiap perangkat hanya dicatat satu kali di browser ini.
+    </div>
+
+    <div class="grid">
+      <div class="card" id="card-01">
+        <div>
+          <span class="badge">PASANGAN CALON 01</span>
+          <h2>Salsabila &amp; Dikaa</h2>
+          <p>Calon Ketua: Salsabila · Calon Wakil Ketua: Dikaa</p>
+          <p style="margin-top:8px;">Solid, Aktif, Kreatif, dan Inovatif</p>
+        </div>
+        <button class="pick" type="button" onclick="selectCandidate('Pasangan 01 - Salsabila & Dikaa', 'card-01')">
+          Pilih Pasangan 01
+        </button>
+      </div>
+
+      <div class="card" id="card-02">
+        <div>
+          <span class="badge">PASANGAN CALON 02</span>
+          <h2>Reza &amp; Bagas</h2>
+          <p>Calon Ketua: Reza · Calon Wakil Ketua: Bagas</p>
+          <p style="margin-top:8px;">Wadah untuk berkumpul dan menjaga kekompakan antar pemuda</p>
+        </div>
+        <button class="pick" type="button" onclick="selectCandidate('Pasangan 02 - Reza & Bagas', 'card-02')">
+          Pilih Pasangan 02
+        </button>
+      </div>
+    </div>
+
+    <div class="submit-box">
+      <button class="submit-btn" id="submitBtn" type="button" disabled onclick="submitVote()">
+        Kirim Suara Saya
+      </button>
+      <div id="status">Belum ada pasangan yang dipilih.</div>
+    </div>
+  </main>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyKm-LjBkVaihsbQewYAgCU9lb4wuudC-mkBCYmyVPRl7Cld8OMMQHnQjDg3DmvGI5o6A/exec";
+    const VOTE_KEY = "msc_2027_2030_voted";
+    const DEVICE_KEY = "msc_2027_2030_device_id";
+
+    let selectedChoice = "";
+
+    function getDeviceId() {
+      let id = localStorage.getItem(DEVICE_KEY);
+      if (!id) {
+        id = "DEV-" + Math.random().toString(36).substring(2, 10).toUpperCase();
+        localStorage.setItem(DEVICE_KEY, id);
+      }
+      return id;
+    }
+
+    function selectCandidate(label, cardId) {
+      if (localStorage.getItem(VOTE_KEY)) return;
+      selectedChoice = label;
+      document.querySelectorAll(".card").forEach(el => el.classList.remove("selected"));
+      document.getElementById(cardId).classList.add("selected");
+      document.getElementById("submitBtn").disabled = false;
+      document.getElementById("status").textContent = "Terpilih: " + label;
+    }
+
+    async function submitVote() {
+      if (!selectedChoice || localStorage.getItem(VOTE_KEY)) return;
+
+      const btn = document.getElementById("submitBtn");
+      const statusEl = document.getElementById("status");
+      btn.disabled = true;
+      statusEl.textContent = "Mengirim suara...";
+
+      const payload = {
+        pilihan: selectedChoice,
+        deviceId: getDeviceId()
+      };
+
+      try {
+        // Menggunakan text/plain + no-cors agar lolos preflight CORS di browser & WebView WhatsApp
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        localStorage.setItem(VOTE_KEY, selectedChoice);
+        statusEl.textContent = "Terima kasih, suara Anda (" + selectedChoice + ") sudah dikirim.";
+        document.querySelectorAll("button.pick").forEach(b => b.disabled = true);
+      } catch (err) {
+        btn.disabled = false;
+        statusEl.textContent = "Gagal mengirim suara. Silakan coba lagi.";
+      }
+    }
+
+    (function init() {
+      const saved = localStorage.getItem(VOTE_KEY);
+      if (saved) {
+        document.getElementById("submitBtn").disabled = true;
+        document.querySelectorAll("button.pick").forEach(b => b.disabled = true);
+        document.getElementById("status").textContent = "Perangkat ini sudah memberikan suara (" + saved + ").";
+      }
+    })();
+  </script>
+</body>
+</html>
